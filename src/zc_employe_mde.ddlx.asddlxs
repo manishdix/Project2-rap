@@ -1,0 +1,28 @@
+@Metadata.layer: #CORE
+annotate entity zc_employe_md
+    with 
+{   @UI.facet: [{ purpose: #STANDARD, type:  #IDENTIFICATION_REFERENCE, label: 'Employee Details', id: 'Employee' }]
+    @UI.lineItem: [{ position : 10 }]
+    @UI.identification: [{ position:  10 }]
+    EmployeeId;
+    @UI.identification: [{ position:  20 }]
+    @UI.lineItem: [{ position : 20 }]
+    @EndUserText.label: 'Employee Name'
+    EmployeeName;
+    @EndUserText.label: 'Birth Date'
+    @UI.identification: [{ position:  30 }]
+    @UI.lineItem: [{ position : 30, label : 'Employee Name' }]
+    BirthDate;
+    @EndUserText.label: 'College Name'
+    @UI.identification: [{ position:  40 }]
+    @UI.lineItem: [{ position : 40 }]
+    College;
+    @EndUserText.label: 'Father Name'
+    @UI.identification: [{ position:  50 }]
+    @UI.lineItem: [{ position : 50 }]
+    FatherName;
+    @EndUserText.label: 'Mother Name'
+    @UI.identification: [{ position:  60 }]
+    @UI.lineItem: [{ position : 60 }]
+    MotherName;
+}

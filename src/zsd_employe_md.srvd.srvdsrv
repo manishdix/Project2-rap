@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition of Employee'
+define service Zsd_Employe_md {
+  expose zc_employe_md;
+}

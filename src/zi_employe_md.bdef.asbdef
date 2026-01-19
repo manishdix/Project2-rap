@@ -1,0 +1,39 @@
+managed implementation in class zbp_i_employe_md unique;
+strict ( 2 );
+with draft;
+define behavior for zi_employe_md //alias <alias_name>
+persistent table zemployee_md
+draft table zemployee_md_d
+lock master
+total etag LastChangeAt
+authorization master ( instance )
+etag master LocalLastChangeAt
+early numbering
+{
+  field ( readonly ) EmployeeId;
+  field ( readonly : update ) BirthDate;
+  field ( mandatory : create ) EmployeeName, FatherName, College, BirthDate, MotherName;
+  validation validateBirth on save { create; field BirthDate; }
+  create ( authorization : global );
+  update;
+  delete;
+  draft action Edit;
+  draft action Discard;
+  draft action Resume;
+  draft action Activate optimized;
+  draft determine action Prepare;
+  side effects { action Activate affects field EmployeeId; }
+
+  mapping for zemployee_md{
+   EmployeeId = employee_id;
+   EmployeeName = employee_name;
+   BirthDate = birth_date;
+   College = college;
+   FatherName = father_name;
+   MotherName = mother_name;
+   LastChangeAt = last_change_at;
+   LastChangeBy = last_change_by;
+   LocalLastChangeAt = local_last_change_at;
+   CreateBy = created_by;
+  }
+}
